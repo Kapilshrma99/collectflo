@@ -1,0 +1,9756 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CollectFlow API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/auth/register": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Register",
+    "operationId": "register_api_v1_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_SessionOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/login": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Login",
+    "operationId": "login_api_v1_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_SessionOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Refresh",
+    "operationId": "refresh_api_v1_auth_refresh_post",
+    "parameters": [
+     {
+      "name": "x-collectflow-client",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Collectflow-Client"
+      }
+     },
+     {
+      "name": "cf_refresh",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cf Refresh"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_SessionOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Logout",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "parameters": [
+     {
+      "name": "x-collectflow-client",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Collectflow-Client"
+      }
+     },
+     {
+      "name": "cf_refresh",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cf Refresh"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MessageOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/forgot-password": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Forgot Password",
+    "operationId": "forgot_password_api_v1_auth_forgot_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ForgotIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MessageOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/reset-password": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Reset Password",
+    "operationId": "reset_password_api_v1_auth_reset_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TokenPasswordIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MessageOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/accept-invitation": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Accept Invitation",
+    "operationId": "accept_invitation_api_v1_auth_accept_invitation_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TokenPasswordIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_SessionOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Me",
+    "operationId": "me_api_v1_auth_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MeOut_"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Update Me",
+    "operationId": "update_me_api_v1_auth_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MeOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/auth/change-password": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Change Password",
+    "operationId": "change_password_api_v1_auth_change_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangePasswordIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_SessionOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/organizations": {
+   "post": {
+    "tags": [
+     "organizations"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_organizations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrganizationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_OrganizationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/organizations/current": {
+   "get": {
+    "tags": [
+     "organizations"
+    ],
+    "summary": "Current",
+    "operationId": "current_api_v1_organizations_current_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_OrganizationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "organizations"
+    ],
+    "summary": "Update",
+    "operationId": "update_api_v1_organizations_current_patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrganizationIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_OrganizationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users/roles": {
+   "get": {
+    "tags": [
+     "users"
+    ],
+    "summary": "Roles",
+    "operationId": "roles_api_v1_users_roles_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_RoleOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users": {
+   "get": {
+    "tags": [
+     "users"
+    ],
+    "summary": "List Members",
+    "operationId": "list_members_api_v1_users_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_MemberOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users/invitations": {
+   "post": {
+    "tags": [
+     "users"
+    ],
+    "summary": "Invite",
+    "operationId": "invite_api_v1_users_invitations_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InviteIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InviteOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/users/{member_id}": {
+   "patch": {
+    "tags": [
+     "users"
+    ],
+    "summary": "Update Member",
+    "operationId": "update_member_api_v1_users__member_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "member_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Member Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemberUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_MemberOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/activity": {
+   "get": {
+    "tags": [
+     "activity"
+    ],
+    "summary": "List Activity",
+    "operationId": "list_activity_api_v1_activity_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "entity_type",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "enum": [
+        "customer",
+        "invoice",
+        "payment",
+        "dispute",
+        "followup",
+        "promise",
+        "member",
+        "organization"
+       ],
+       "type": "string",
+       "title": "Entity Type"
+      }
+     },
+     {
+      "name": "entity_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Entity Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_ActivityOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "List Customers",
+    "operationId": "list_customers_api_v1_customers_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "archived",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Archived"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_CustomerOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_customers_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CustomerOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{customer_id}": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Read",
+    "operationId": "read_api_v1_customers__customer_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CustomerOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Update",
+    "operationId": "update_api_v1_customers__customer_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CustomerOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Delete",
+    "description": "Delete a customer with no history; archive one whose history must be kept.",
+    "operationId": "delete_api_v1_customers__customer_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DeleteOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{customer_id}/restore": {
+   "post": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Restore",
+    "operationId": "restore_api_v1_customers__customer_id__restore_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CustomerOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/import/template": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Template",
+    "operationId": "template_api_v1_invoices_import_template_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/import/preview": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Preview",
+    "operationId": "preview_api_v1_invoices_import_preview_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_preview_api_v1_invoices_import_preview_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PreviewOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/import/{job_id}/commit": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Commit",
+    "operationId": "commit_api_v1_invoices_import__job_id__commit_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CommitOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices": {
+   "get": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "List Invoices",
+    "operationId": "list_invoices_api_v1_invoices_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "draft",
+          "unpaid",
+          "partially_paid",
+          "paid",
+          "overdue",
+          "disputed",
+          "cancelled"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "overdue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Overdue"
+      }
+     },
+     {
+      "name": "open_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Open Only"
+      }
+     },
+     {
+      "name": "due_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Due From"
+      }
+     },
+     {
+      "name": "due_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Due To"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_InvoiceOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_invoices_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvoiceIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/{invoice_id}": {
+   "get": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Read",
+    "operationId": "read_api_v1_invoices__invoice_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Update",
+    "operationId": "update_api_v1_invoices__invoice_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvoiceUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/{invoice_id}/issue": {
+   "post": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Issue",
+    "operationId": "issue_api_v1_invoices__invoice_id__issue_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/{invoice_id}/cancel": {
+   "post": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Cancel",
+    "operationId": "cancel_api_v1_invoices__invoice_id__cancel_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/{invoice_id}/adjustments": {
+   "post": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Add Adjustment",
+    "operationId": "add_adjustment_api_v1_invoices__invoice_id__adjustments_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdjustmentIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/invoices/{invoice_id}/adjustments/{adjustment_id}/reverse": {
+   "post": {
+    "tags": [
+     "invoices"
+    ],
+    "summary": "Reverse Adjustment",
+    "operationId": "reverse_adjustment_api_v1_invoices__invoice_id__adjustments__adjustment_id__reverse_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "invoice_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "adjustment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Adjustment Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReasonIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_InvoiceDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments": {
+   "get": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "List Payments",
+    "operationId": "list_payments_api_v1_payments_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "method",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Method"
+      }
+     },
+     {
+      "name": "received_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Received From"
+      }
+     },
+     {
+      "name": "received_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Received To"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_PaymentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "Record Payment",
+    "operationId": "record_payment_api_v1_payments_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "idempotency-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PaymentIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PaymentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/{payment_id}": {
+   "get": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "Read",
+    "operationId": "read_api_v1_payments__payment_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "payment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Payment Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PaymentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/{payment_id}/allocations": {
+   "post": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "Allocate",
+    "operationId": "allocate_api_v1_payments__payment_id__allocations_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "payment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Payment Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AllocateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PaymentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/{payment_id}/reverse": {
+   "post": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "Reverse",
+    "operationId": "reverse_api_v1_payments__payment_id__reverse_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "payment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Payment Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReverseIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PaymentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes": {
+   "get": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "List Disputes",
+    "operationId": "list_disputes_api_v1_disputes_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "open",
+          "under_investigation",
+          "waiting_for_customer",
+          "waiting_for_internal",
+          "resolved",
+          "rejected"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "active",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Active"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "quantity_mismatch",
+          "delivery_not_received",
+          "damaged_goods",
+          "pricing_mismatch",
+          "tax_gst",
+          "missing_documentation",
+          "quality",
+          "invoice_incorrect",
+          "other"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "name": "assigned_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Assigned To"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "invoice_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_DisputeOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Open Dispute",
+    "operationId": "open_dispute_api_v1_disputes_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DisputeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DisputeDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes/{dispute_id}": {
+   "get": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Read",
+    "operationId": "read_api_v1_disputes__dispute_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DisputeDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Update",
+    "operationId": "update_api_v1_disputes__dispute_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DisputeUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DisputeDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes/{dispute_id}/status": {
+   "post": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Change Status",
+    "operationId": "change_status_api_v1_disputes__dispute_id__status_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__modules__disputes__router__StatusIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DisputeDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes/{dispute_id}/comments": {
+   "post": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Add Comment",
+    "operationId": "add_comment_api_v1_disputes__dispute_id__comments_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CommentIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DisputeDetailOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes/{dispute_id}/attachments": {
+   "post": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Upload",
+    "operationId": "upload_api_v1_disputes__dispute_id__attachments_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_api_v1_disputes__dispute_id__attachments_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_AttachmentOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disputes/{dispute_id}/attachments/{attachment_id}": {
+   "get": {
+    "tags": [
+     "disputes"
+    ],
+    "summary": "Download",
+    "operationId": "download_api_v1_disputes__dispute_id__attachments__attachment_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "dispute_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Dispute Id"
+      }
+     },
+     {
+      "name": "attachment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Attachment Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/followups": {
+   "get": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "List Followups",
+    "operationId": "list_followups_api_v1_followups_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "open",
+          "done",
+          "cancelled"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "mine",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Mine"
+      }
+     },
+     {
+      "name": "assigned_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Assigned To"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "overdue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Overdue"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_followups_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FollowupIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/followups/{followup_id}": {
+   "get": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "Read",
+    "operationId": "read_api_v1_followups__followup_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "followup_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Followup Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "Update",
+    "operationId": "update_api_v1_followups__followup_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "followup_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Followup Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FollowupUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/followups/{followup_id}/complete": {
+   "post": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "Complete",
+    "description": "Log the outcome and, in one step, the customer's promise and the next follow-up.",
+    "operationId": "complete_api_v1_followups__followup_id__complete_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "followup_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Followup Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompleteIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/followups/{followup_id}/cancel": {
+   "post": {
+    "tags": [
+     "followups"
+    ],
+    "summary": "Cancel",
+    "operationId": "cancel_api_v1_followups__followup_id__cancel_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "followup_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Followup Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_FollowupOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/promises": {
+   "get": {
+    "tags": [
+     "promises"
+    ],
+    "summary": "List Promises",
+    "operationId": "list_promises_api_v1_promises_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "pending",
+          "fulfilled",
+          "partially_fulfilled",
+          "missed",
+          "cancelled"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "invoice_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Invoice Id"
+      }
+     },
+     {
+      "name": "employee_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Employee Id"
+      }
+     },
+     {
+      "name": "needs_review",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Needs Review"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_PromiseOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "promises"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_promises_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PromiseIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PromiseOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/promises/{promise_id}/status": {
+   "post": {
+    "tags": [
+     "promises"
+    ],
+    "summary": "Change Status",
+    "operationId": "change_status_api_v1_promises__promise_id__status_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "promise_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Promise Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__modules__promises__router__StatusIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_PromiseOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "tags": [
+     "notifications"
+    ],
+    "summary": "List Notifications",
+    "operationId": "list_notifications_api_v1_notifications_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "unread",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Unread"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 25,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 40
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_NotificationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications/unread-count": {
+   "get": {
+    "tags": [
+     "notifications"
+    ],
+    "summary": "Unread Count",
+    "operationId": "unread_count_api_v1_notifications_unread_count_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CountOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications/read-all": {
+   "post": {
+    "tags": [
+     "notifications"
+    ],
+    "summary": "Read All",
+    "operationId": "read_all_api_v1_notifications_read_all_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CountOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications/{notification_id}/read": {
+   "post": {
+    "tags": [
+     "notifications"
+    ],
+    "summary": "Read One",
+    "operationId": "read_one_api_v1_notifications__notification_id__read_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "notification_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Notification Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_CountOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/summary": {
+   "get": {
+    "tags": [
+     "dashboard"
+    ],
+    "summary": "Summary",
+    "operationId": "summary_api_v1_dashboard_summary_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "From"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "To"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__core__api__Data_SummaryOut___1"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/ageing": {
+   "get": {
+    "tags": [
+     "dashboard"
+    ],
+    "summary": "Ageing",
+    "operationId": "ageing_api_v1_dashboard_ageing_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_BucketOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/collections": {
+   "get": {
+    "tags": [
+     "dashboard"
+    ],
+    "summary": "Collections",
+    "operationId": "collections_api_v1_dashboard_collections_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "months",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 24,
+       "minimum": 1,
+       "default": 6,
+       "title": "Months"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_MonthOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/disputes": {
+   "get": {
+    "tags": [
+     "dashboard"
+    ],
+    "summary": "Disputes",
+    "operationId": "disputes_api_v1_dashboard_disputes_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_CategoryOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/performance": {
+   "get": {
+    "tags": [
+     "dashboard"
+    ],
+    "summary": "Performance",
+    "operationId": "performance_api_v1_dashboard_performance_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "From"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "To"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_PerformanceOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{name}.csv": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Export",
+    "operationId": "export_api_v1_reports__name__csv_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "From"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "To"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{name}": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Report",
+    "operationId": "report_api_v1_reports__name__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "From"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "To"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/status": {
+   "get": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Status",
+    "operationId": "status_api_v1_ai_status_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_StatusOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/classify-reply": {
+   "post": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Classify",
+    "operationId": "classify_api_v1_ai_classify_reply_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClassifyIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_ClassificationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/classifications": {
+   "get": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "List Classifications",
+    "operationId": "list_classifications_api_v1_ai_classifications_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_list_ClassificationOut__"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/classifications/{classification_id}/confirm": {
+   "post": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Confirm",
+    "description": "Saves the values the person reviewed, not the model's.",
+    "operationId": "confirm_api_v1_ai_classifications__classification_id__confirm_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "classification_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Classification Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfirmIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_ClassificationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/classifications/{classification_id}/reject": {
+   "post": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Reject",
+    "operationId": "reject_api_v1_ai_classifications__classification_id__reject_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "classification_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Classification Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_ClassificationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/draft-message": {
+   "post": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Draft",
+    "operationId": "draft_api_v1_ai_draft_message_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DraftIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Data_DraftOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/customers/{customer_id}/summary": {
+   "post": {
+    "tags": [
+     "ai"
+    ],
+    "summary": "Summary",
+    "operationId": "summary_api_v1_ai_customers__customer_id__summary_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Customer Id"
+      }
+     },
+     {
+      "name": "x-organization-id",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "X-Organization-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__core__api__Data_SummaryOut___2"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ActivityOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "changes": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Changes"
+     },
+     "actor_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actor Name"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "action",
+     "summary",
+     "changes",
+     "actor_name",
+     "created_at"
+    ],
+    "title": "ActivityOut"
+   },
+   "AdjustmentIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "credit_note",
+       "tds",
+       "write_off"
+      ],
+      "title": "Kind"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 64
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "amount"
+    ],
+    "title": "AdjustmentIn"
+   },
+   "AdjustmentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "reversed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reversed At"
+     },
+     "reversal_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reversal Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "amount",
+     "reference",
+     "note",
+     "created_at",
+     "reversed_at",
+     "reversal_reason"
+    ],
+    "title": "AdjustmentOut"
+   },
+   "AllocateIn": {
+    "properties": {
+     "allocations": {
+      "items": {
+       "$ref": "#/components/schemas/AllocationIn"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Allocations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "allocations"
+    ],
+    "title": "AllocateIn"
+   },
+   "AllocationIn": {
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "invoice_id",
+     "amount"
+    ],
+    "title": "AllocationIn"
+   },
+   "AllocationOut": {
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "invoice_id",
+     "invoice_number",
+     "amount"
+    ],
+    "title": "AllocationOut"
+   },
+   "AttachmentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     },
+     "content_type": {
+      "type": "string",
+      "title": "Content Type"
+     },
+     "size": {
+      "type": "integer",
+      "title": "Size"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "filename",
+     "content_type",
+     "size",
+     "created_at"
+    ],
+    "title": "AttachmentOut"
+   },
+   "Body_preview_api_v1_invoices_import_preview_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "create_customers": {
+      "type": "boolean",
+      "title": "Create Customers",
+      "default": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_preview_api_v1_invoices_import_preview_post"
+   },
+   "Body_upload_api_v1_disputes__dispute_id__attachments_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_api_v1_disputes__dispute_id__attachments_post"
+   },
+   "BucketOut": {
+    "properties": {
+     "bucket": {
+      "type": "string",
+      "title": "Bucket"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bucket",
+     "amount",
+     "count"
+    ],
+    "title": "BucketOut"
+   },
+   "CategoryOut": {
+    "properties": {
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "category",
+     "count",
+     "amount"
+    ],
+    "title": "CategoryOut"
+   },
+   "ChangePasswordIn": {
+    "properties": {
+     "current_password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Current Password"
+     },
+     "new_password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 10,
+      "title": "New Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "current_password",
+     "new_password"
+    ],
+    "title": "ChangePasswordIn"
+   },
+   "Classification": {
+    "properties": {
+     "category": {
+      "type": "string",
+      "enum": [
+       "payment_promise",
+       "dispute",
+       "payment_claim",
+       "query",
+       "other"
+      ],
+      "title": "Category"
+     },
+     "dispute_category": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "quantity_mismatch",
+         "delivery_not_received",
+         "damaged_goods",
+         "pricing_mismatch",
+         "tax_gst",
+         "missing_documentation",
+         "quality",
+         "invoice_incorrect",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dispute Category"
+     },
+     "claimed_received_quantity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Claimed Received Quantity"
+     },
+     "claimed_invoice_quantity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Claimed Invoice Quantity"
+     },
+     "promised_amount": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Promised Amount"
+     },
+     "promised_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Promised Date"
+     },
+     "payment_status": {
+      "type": "string",
+      "enum": [
+       "blocked_by_dispute",
+       "promised",
+       "claimed_paid",
+       "unclear"
+      ],
+      "title": "Payment Status"
+     },
+     "summary": {
+      "type": "string",
+      "maxLength": 600,
+      "title": "Summary"
+     },
+     "suggested_action": {
+      "type": "string",
+      "maxLength": 600,
+      "title": "Suggested Action"
+     },
+     "confidence": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "category",
+     "payment_status",
+     "summary",
+     "suggested_action",
+     "confidence"
+    ],
+    "title": "Classification",
+    "description": "What the model must return. Anything else is rejected."
+   },
+   "ClassificationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "invoice_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Id"
+     },
+     "input_text": {
+      "type": "string",
+      "title": "Input Text"
+     },
+     "output": {
+      "$ref": "#/components/schemas/Classification"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "low_confidence": {
+      "type": "boolean",
+      "title": "Low Confidence"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "invoice_id",
+     "input_text",
+     "output",
+     "status",
+     "low_confidence",
+     "warnings",
+     "created_at"
+    ],
+    "title": "ClassificationOut"
+   },
+   "ClassifyIn": {
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "invoice_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Id"
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 3,
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_id",
+     "message"
+    ],
+    "title": "ClassifyIn"
+   },
+   "CommentIn": {
+    "properties": {
+     "body": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Body"
+     }
+    },
+    "type": "object",
+    "required": [
+     "body"
+    ],
+    "title": "CommentIn"
+   },
+   "CommentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "author_name": {
+      "type": "string",
+      "title": "Author Name"
+     },
+     "body": {
+      "type": "string",
+      "title": "Body"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "author_name",
+     "body",
+     "created_at"
+    ],
+    "title": "CommentOut"
+   },
+   "CommitOut": {
+    "properties": {
+     "created_invoices": {
+      "type": "integer",
+      "title": "Created Invoices"
+     },
+     "created_customers": {
+      "type": "integer",
+      "title": "Created Customers"
+     },
+     "opening_balances": {
+      "type": "integer",
+      "title": "Opening Balances"
+     }
+    },
+    "type": "object",
+    "required": [
+     "created_invoices",
+     "created_customers",
+     "opening_balances"
+    ],
+    "title": "CommitOut"
+   },
+   "CompleteIn": {
+    "properties": {
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "customer_response": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Response"
+     },
+     "next_followup_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Followup On"
+     },
+     "next_channel": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "phone",
+         "whatsapp",
+         "email",
+         "in_person",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Channel"
+     },
+     "promise": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PromiseWith"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "CompleteIn"
+   },
+   "ConfirmIn": {
+    "properties": {
+     "dispute": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DisputeValues"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "promise": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PromiseValues"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "ConfirmIn"
+   },
+   "CountOut": {
+    "properties": {
+     "unread": {
+      "type": "integer",
+      "title": "Unread"
+     }
+    },
+    "type": "object",
+    "required": [
+     "unread"
+    ],
+    "title": "CountOut"
+   },
+   "CustomerIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "contact_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Name"
+     },
+     "gstin": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]{3}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gstin"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 32
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "email"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "billing_address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Billing Address"
+     },
+     "payment_terms_days": {
+      "type": "integer",
+      "maximum": 365.0,
+      "minimum": 0.0,
+      "title": "Payment Terms Days",
+      "default": 30
+     },
+     "credit_limit": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credit Limit"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CustomerIn"
+   },
+   "CustomerOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "contact_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contact Name"
+     },
+     "gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gstin"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "billing_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Billing Address"
+     },
+     "payment_terms_days": {
+      "type": "integer",
+      "title": "Payment Terms Days"
+     },
+     "credit_limit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credit Limit"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "archived": {
+      "type": "boolean",
+      "title": "Archived"
+     },
+     "outstanding": {
+      "type": "string",
+      "title": "Outstanding"
+     },
+     "overdue": {
+      "type": "string",
+      "title": "Overdue"
+     },
+     "disputed": {
+      "type": "string",
+      "title": "Disputed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "contact_name",
+     "gstin",
+     "phone",
+     "email",
+     "billing_address",
+     "payment_terms_days",
+     "credit_limit",
+     "notes",
+     "archived",
+     "outstanding",
+     "overdue",
+     "disputed"
+    ],
+    "title": "CustomerOut"
+   },
+   "Data_AttachmentOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/AttachmentOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[AttachmentOut]"
+   },
+   "Data_ClassificationOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/ClassificationOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[ClassificationOut]"
+   },
+   "Data_CommitOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CommitOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[CommitOut]"
+   },
+   "Data_CountOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CountOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[CountOut]"
+   },
+   "Data_CustomerOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CustomerOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[CustomerOut]"
+   },
+   "Data_DeleteOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/DeleteOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[DeleteOut]"
+   },
+   "Data_DisputeDetailOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/DisputeDetailOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[DisputeDetailOut]"
+   },
+   "Data_DraftOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/DraftOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[DraftOut]"
+   },
+   "Data_FollowupOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/FollowupOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[FollowupOut]"
+   },
+   "Data_InviteOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/InviteOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[InviteOut]"
+   },
+   "Data_InvoiceDetailOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/InvoiceDetailOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[InvoiceDetailOut]"
+   },
+   "Data_MeOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/MeOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[MeOut]"
+   },
+   "Data_MemberOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/MemberOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[MemberOut]"
+   },
+   "Data_MessageOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/MessageOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[MessageOut]"
+   },
+   "Data_OrganizationOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/OrganizationOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[OrganizationOut]"
+   },
+   "Data_PaymentOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PaymentOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[PaymentOut]"
+   },
+   "Data_PreviewOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PreviewOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[PreviewOut]"
+   },
+   "Data_PromiseOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PromiseOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[PromiseOut]"
+   },
+   "Data_SessionOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/SessionOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[SessionOut]"
+   },
+   "Data_StatusOut_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/StatusOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[StatusOut]"
+   },
+   "Data_list_ActivityOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/ActivityOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[ActivityOut]]"
+   },
+   "Data_list_BucketOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/BucketOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[BucketOut]]"
+   },
+   "Data_list_CategoryOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[CategoryOut]]"
+   },
+   "Data_list_ClassificationOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/ClassificationOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[ClassificationOut]]"
+   },
+   "Data_list_MemberOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/MemberOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[MemberOut]]"
+   },
+   "Data_list_MonthOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/MonthOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[MonthOut]]"
+   },
+   "Data_list_PerformanceOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/PerformanceOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[PerformanceOut]]"
+   },
+   "Data_list_RoleOut__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/RoleOut"
+      },
+      "type": "array",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[list[RoleOut]]"
+   },
+   "DeleteOut": {
+    "properties": {
+     "archived": {
+      "type": "boolean",
+      "title": "Archived"
+     },
+     "deleted": {
+      "type": "boolean",
+      "title": "Deleted"
+     }
+    },
+    "type": "object",
+    "required": [
+     "archived",
+     "deleted"
+    ],
+    "title": "DeleteOut"
+   },
+   "DisputeDetailOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "invoice_balance": {
+      "type": "string",
+      "title": "Invoice Balance"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "disputed_amount": {
+      "type": "string",
+      "title": "Disputed Amount"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     },
+     "assigned_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned Name"
+     },
+     "resolution_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolution Notes"
+     },
+     "resolved_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolved At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "comments": {
+      "items": {
+       "$ref": "#/components/schemas/CommentOut"
+      },
+      "type": "array",
+      "title": "Comments"
+     },
+     "attachments": {
+      "items": {
+       "$ref": "#/components/schemas/AttachmentOut"
+      },
+      "type": "array",
+      "title": "Attachments"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "invoice_id",
+     "invoice_number",
+     "invoice_balance",
+     "category",
+     "disputed_amount",
+     "explanation",
+     "status",
+     "assigned_to",
+     "assigned_name",
+     "resolution_notes",
+     "resolved_at",
+     "created_at",
+     "comments",
+     "attachments"
+    ],
+    "title": "DisputeDetailOut"
+   },
+   "DisputeIn": {
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "quantity_mismatch",
+       "delivery_not_received",
+       "damaged_goods",
+       "pricing_mismatch",
+       "tax_gst",
+       "missing_documentation",
+       "quality",
+       "invoice_incorrect",
+       "other"
+      ],
+      "title": "Category"
+     },
+     "disputed_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Disputed Amount"
+     },
+     "explanation": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Explanation"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     }
+    },
+    "type": "object",
+    "required": [
+     "invoice_id",
+     "category",
+     "disputed_amount",
+     "explanation"
+    ],
+    "title": "DisputeIn"
+   },
+   "DisputeOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "invoice_balance": {
+      "type": "string",
+      "title": "Invoice Balance"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category"
+     },
+     "disputed_amount": {
+      "type": "string",
+      "title": "Disputed Amount"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     },
+     "assigned_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned Name"
+     },
+     "resolution_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolution Notes"
+     },
+     "resolved_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolved At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "invoice_id",
+     "invoice_number",
+     "invoice_balance",
+     "category",
+     "disputed_amount",
+     "explanation",
+     "status",
+     "assigned_to",
+     "assigned_name",
+     "resolution_notes",
+     "resolved_at",
+     "created_at"
+    ],
+    "title": "DisputeOut"
+   },
+   "DisputeUpdate": {
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "quantity_mismatch",
+         "delivery_not_received",
+         "damaged_goods",
+         "pricing_mismatch",
+         "tax_gst",
+         "missing_documentation",
+         "quality",
+         "invoice_incorrect",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "disputed_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Disputed Amount"
+     },
+     "explanation": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Explanation"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     }
+    },
+    "type": "object",
+    "title": "DisputeUpdate"
+   },
+   "DisputeValues": {
+    "properties": {
+     "category": {
+      "type": "string",
+      "enum": [
+       "quantity_mismatch",
+       "delivery_not_received",
+       "damaged_goods",
+       "pricing_mismatch",
+       "tax_gst",
+       "missing_documentation",
+       "quality",
+       "invoice_incorrect",
+       "other"
+      ],
+      "title": "Category"
+     },
+     "disputed_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Disputed Amount"
+     },
+     "explanation": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Explanation"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     }
+    },
+    "type": "object",
+    "required": [
+     "category",
+     "disputed_amount",
+     "explanation"
+    ],
+    "title": "DisputeValues"
+   },
+   "DraftIn": {
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "invoice_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Id"
+     },
+     "tone": {
+      "type": "string",
+      "enum": [
+       "polite",
+       "firm",
+       "final"
+      ],
+      "title": "Tone",
+      "default": "polite"
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_id"
+    ],
+    "title": "DraftIn"
+   },
+   "DraftOut": {
+    "properties": {
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "ai",
+       "template"
+      ],
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "message",
+     "source"
+    ],
+    "title": "DraftOut"
+   },
+   "FollowupIn": {
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "invoice_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Id"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     },
+     "due_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Due On"
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "phone",
+       "whatsapp",
+       "email",
+       "in_person",
+       "other"
+      ],
+      "title": "Channel"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_id",
+     "due_on",
+     "channel"
+    ],
+    "title": "FollowupIn"
+   },
+   "FollowupOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "customer_phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Phone"
+     },
+     "invoice_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Id"
+     },
+     "invoice_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Number"
+     },
+     "assigned_to": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Assigned To"
+     },
+     "assigned_name": {
+      "type": "string",
+      "title": "Assigned Name"
+     },
+     "due_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Due On"
+     },
+     "channel": {
+      "type": "string",
+      "title": "Channel"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "customer_response": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Response"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "is_overdue": {
+      "type": "boolean",
+      "title": "Is Overdue"
+     },
+     "completed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "customer_phone",
+     "invoice_id",
+     "invoice_number",
+     "assigned_to",
+     "assigned_name",
+     "due_on",
+     "channel",
+     "notes",
+     "customer_response",
+     "status",
+     "is_overdue",
+     "completed_at"
+    ],
+    "title": "FollowupOut"
+   },
+   "FollowupUpdate": {
+    "properties": {
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assigned To"
+     },
+     "due_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due On"
+     },
+     "channel": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "phone",
+         "whatsapp",
+         "email",
+         "in_person",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Channel"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "customer_response": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Response"
+     }
+    },
+    "type": "object",
+    "title": "FollowupUpdate"
+   },
+   "ForgotIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email"
+    ],
+    "title": "ForgotIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "InviteIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Full Name"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "admin",
+       "finance_manager",
+       "accountant",
+       "collection_executive",
+       "sales_executive",
+       "read_only"
+      ],
+      "title": "Role"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "full_name",
+     "role"
+    ],
+    "title": "InviteIn"
+   },
+   "InviteOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "User Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "role_name": {
+      "type": "string",
+      "title": "Role Name"
+     },
+     "is_active": {
+      "type": "boolean",
+      "title": "Is Active"
+     },
+     "pending": {
+      "type": "boolean",
+      "title": "Pending"
+     },
+     "invite_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invite Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "user_id",
+     "email",
+     "full_name",
+     "role",
+     "role_name",
+     "is_active",
+     "pending",
+     "invite_url"
+    ],
+    "title": "InviteOut"
+   },
+   "InvoiceDetailOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "invoice_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Invoice Date"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Due Date"
+     },
+     "total_amount": {
+      "type": "string",
+      "title": "Total Amount"
+     },
+     "amount_paid": {
+      "type": "string",
+      "title": "Amount Paid"
+     },
+     "amount_adjusted": {
+      "type": "string",
+      "title": "Amount Adjusted"
+     },
+     "balance": {
+      "type": "string",
+      "title": "Balance"
+     },
+     "disputed_amount": {
+      "type": "string",
+      "title": "Disputed Amount"
+     },
+     "collectible_amount": {
+      "type": "string",
+      "title": "Collectible Amount"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "is_overdue": {
+      "type": "boolean",
+      "title": "Is Overdue"
+     },
+     "days_overdue": {
+      "type": "integer",
+      "title": "Days Overdue"
+     },
+     "has_open_dispute": {
+      "type": "boolean",
+      "title": "Has Open Dispute"
+     },
+     "ageing_bucket": {
+      "type": "string",
+      "title": "Ageing Bucket"
+     },
+     "lifecycle": {
+      "type": "string",
+      "title": "Lifecycle"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/InvoicePaymentOut"
+      },
+      "type": "array",
+      "title": "Payments"
+     },
+     "adjustments": {
+      "items": {
+       "$ref": "#/components/schemas/AdjustmentOut"
+      },
+      "type": "array",
+      "title": "Adjustments"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "invoice_number",
+     "invoice_date",
+     "due_date",
+     "total_amount",
+     "amount_paid",
+     "amount_adjusted",
+     "balance",
+     "disputed_amount",
+     "collectible_amount",
+     "status",
+     "is_overdue",
+     "days_overdue",
+     "has_open_dispute",
+     "ageing_bucket",
+     "lifecycle",
+     "notes",
+     "items",
+     "payments",
+     "adjustments"
+    ],
+    "title": "InvoiceDetailOut"
+   },
+   "InvoiceIn": {
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Invoice Number"
+     },
+     "invoice_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Invoice Date"
+     },
+     "due_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due Date"
+     },
+     "total_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Amount"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemIn"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Items"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "draft": {
+      "type": "boolean",
+      "title": "Draft",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_id",
+     "invoice_number",
+     "invoice_date"
+    ],
+    "title": "InvoiceIn"
+   },
+   "InvoiceOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "invoice_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Invoice Date"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Due Date"
+     },
+     "total_amount": {
+      "type": "string",
+      "title": "Total Amount"
+     },
+     "amount_paid": {
+      "type": "string",
+      "title": "Amount Paid"
+     },
+     "amount_adjusted": {
+      "type": "string",
+      "title": "Amount Adjusted"
+     },
+     "balance": {
+      "type": "string",
+      "title": "Balance"
+     },
+     "disputed_amount": {
+      "type": "string",
+      "title": "Disputed Amount"
+     },
+     "collectible_amount": {
+      "type": "string",
+      "title": "Collectible Amount"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "is_overdue": {
+      "type": "boolean",
+      "title": "Is Overdue"
+     },
+     "days_overdue": {
+      "type": "integer",
+      "title": "Days Overdue"
+     },
+     "has_open_dispute": {
+      "type": "boolean",
+      "title": "Has Open Dispute"
+     },
+     "ageing_bucket": {
+      "type": "string",
+      "title": "Ageing Bucket"
+     },
+     "lifecycle": {
+      "type": "string",
+      "title": "Lifecycle"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "invoice_number",
+     "invoice_date",
+     "due_date",
+     "total_amount",
+     "amount_paid",
+     "amount_adjusted",
+     "balance",
+     "disputed_amount",
+     "collectible_amount",
+     "status",
+     "is_overdue",
+     "days_overdue",
+     "has_open_dispute",
+     "ageing_bucket",
+     "lifecycle",
+     "notes"
+    ],
+    "title": "InvoiceOut"
+   },
+   "InvoicePaymentOut": {
+    "properties": {
+     "payment_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Payment Id"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "received_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Received On"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "reversed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reversed At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "payment_id",
+     "amount",
+     "received_on",
+     "method",
+     "reference",
+     "reversed_at"
+    ],
+    "title": "InvoicePaymentOut"
+   },
+   "InvoiceUpdate": {
+    "properties": {
+     "invoice_number": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 64,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Number"
+     },
+     "invoice_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invoice Date"
+     },
+     "due_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due Date"
+     },
+     "total_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Amount"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "title": "InvoiceUpdate"
+   },
+   "ItemIn": {
+    "properties": {
+     "description": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Description"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Quantity"
+     },
+     "unit_price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Unit Price"
+     }
+    },
+    "type": "object",
+    "required": [
+     "description",
+     "quantity",
+     "unit_price"
+    ],
+    "title": "ItemIn"
+   },
+   "ItemOut": {
+    "properties": {
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "quantity": {
+      "type": "string",
+      "title": "Quantity"
+     },
+     "unit_price": {
+      "type": "string",
+      "title": "Unit Price"
+     },
+     "line_total": {
+      "type": "string",
+      "title": "Line Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "description",
+     "quantity",
+     "unit_price",
+     "line_total"
+    ],
+    "title": "ItemOut"
+   },
+   "LoginIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "MeOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "memberships": {
+      "items": {
+       "$ref": "#/components/schemas/MembershipOut"
+      },
+      "type": "array",
+      "title": "Memberships"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "phone",
+     "memberships"
+    ],
+    "title": "MeOut"
+   },
+   "MemberOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "User Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "role_name": {
+      "type": "string",
+      "title": "Role Name"
+     },
+     "is_active": {
+      "type": "boolean",
+      "title": "Is Active"
+     },
+     "pending": {
+      "type": "boolean",
+      "title": "Pending"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "user_id",
+     "email",
+     "full_name",
+     "role",
+     "role_name",
+     "is_active",
+     "pending"
+    ],
+    "title": "MemberOut"
+   },
+   "MemberUpdate": {
+    "properties": {
+     "role": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "owner",
+         "admin",
+         "finance_manager",
+         "accountant",
+         "collection_executive",
+         "sales_executive",
+         "read_only"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     }
+    },
+    "type": "object",
+    "title": "MemberUpdate"
+   },
+   "MembershipOut": {
+    "properties": {
+     "organization_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Organization Id"
+     },
+     "organization_name": {
+      "type": "string",
+      "title": "Organization Name"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "role_name": {
+      "type": "string",
+      "title": "Role Name"
+     },
+     "permissions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Permissions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "organization_id",
+     "organization_name",
+     "role",
+     "role_name",
+     "permissions"
+    ],
+    "title": "MembershipOut"
+   },
+   "MessageOut": {
+    "properties": {
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "message"
+    ],
+    "title": "MessageOut"
+   },
+   "Meta": {
+    "properties": {
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "page",
+     "page_size",
+     "total"
+    ],
+    "title": "Meta"
+   },
+   "MonthOut": {
+    "properties": {
+     "month": {
+      "type": "string",
+      "title": "Month"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "month",
+     "amount"
+    ],
+    "title": "MonthOut"
+   },
+   "NotificationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "link": {
+      "type": "string",
+      "title": "Link"
+     },
+     "read_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "link",
+     "read_at",
+     "created_at"
+    ],
+    "title": "NotificationOut"
+   },
+   "OrganizationIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "gstin": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]{3}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gstin"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 32
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "email"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "timezone": {
+      "type": "string",
+      "title": "Timezone",
+      "default": "Asia/Kolkata"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "OrganizationIn"
+   },
+   "OrganizationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "gstin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gstin"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "timezone": {
+      "type": "string",
+      "title": "Timezone"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "gstin",
+     "phone",
+     "email",
+     "address",
+     "timezone"
+    ],
+    "title": "OrganizationOut"
+   },
+   "Page_CustomerOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/CustomerOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[CustomerOut]"
+   },
+   "Page_DisputeOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/DisputeOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[DisputeOut]"
+   },
+   "Page_FollowupOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/FollowupOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[FollowupOut]"
+   },
+   "Page_InvoiceOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/InvoiceOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[InvoiceOut]"
+   },
+   "Page_NotificationOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/NotificationOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[NotificationOut]"
+   },
+   "Page_PaymentOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[PaymentOut]"
+   },
+   "Page_PromiseOut_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/PromiseOut"
+      },
+      "type": "array",
+      "title": "Data"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Page[PromiseOut]"
+   },
+   "PaymentIn": {
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "received_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Received On"
+     },
+     "method": {
+      "type": "string",
+      "enum": [
+       "bank_transfer",
+       "upi",
+       "cheque",
+       "cash",
+       "other"
+      ],
+      "title": "Method"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 64
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "allocations": {
+      "items": {
+       "$ref": "#/components/schemas/AllocationIn"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Allocations"
+     },
+     "confirm_duplicate": {
+      "type": "boolean",
+      "title": "Confirm Duplicate",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "customer_id",
+     "amount",
+     "received_on",
+     "method"
+    ],
+    "title": "PaymentIn"
+   },
+   "PaymentOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "received_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Received On"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "allocated_amount": {
+      "type": "string",
+      "title": "Allocated Amount"
+     },
+     "unallocated_amount": {
+      "type": "string",
+      "title": "Unallocated Amount"
+     },
+     "allocations": {
+      "items": {
+       "$ref": "#/components/schemas/AllocationOut"
+      },
+      "type": "array",
+      "title": "Allocations"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "reversed_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reversed At"
+     },
+     "reversal_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reversal Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "amount",
+     "received_on",
+     "method",
+     "reference",
+     "notes",
+     "allocated_amount",
+     "unallocated_amount",
+     "allocations",
+     "created_at",
+     "reversed_at",
+     "reversal_reason"
+    ],
+    "title": "PaymentOut"
+   },
+   "PerformanceOut": {
+    "properties": {
+     "user_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "User Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "recovered": {
+      "type": "string",
+      "title": "Recovered"
+     },
+     "promises_made": {
+      "type": "integer",
+      "title": "Promises Made"
+     },
+     "promises_kept": {
+      "type": "integer",
+      "title": "Promises Kept"
+     },
+     "promises_missed": {
+      "type": "integer",
+      "title": "Promises Missed"
+     },
+     "followups_done": {
+      "type": "integer",
+      "title": "Followups Done"
+     },
+     "followups_open": {
+      "type": "integer",
+      "title": "Followups Open"
+     },
+     "open_disputes": {
+      "type": "integer",
+      "title": "Open Disputes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "user_id",
+     "name",
+     "recovered",
+     "promises_made",
+     "promises_kept",
+     "promises_missed",
+     "followups_done",
+     "followups_open",
+     "open_disputes"
+    ],
+    "title": "PerformanceOut"
+   },
+   "PreviewOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Job Id"
+     },
+     "total_rows": {
+      "type": "integer",
+      "title": "Total Rows"
+     },
+     "valid_rows": {
+      "type": "integer",
+      "title": "Valid Rows"
+     },
+     "errors": {
+      "items": {
+       "$ref": "#/components/schemas/RowError"
+      },
+      "type": "array",
+      "title": "Errors"
+     },
+     "preview": {
+      "items": {
+       "$ref": "#/components/schemas/PreviewRow"
+      },
+      "type": "array",
+      "title": "Preview"
+     },
+     "new_customers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "New Customers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "total_rows",
+     "valid_rows",
+     "errors",
+     "preview",
+     "new_customers"
+    ],
+    "title": "PreviewOut"
+   },
+   "PreviewRow": {
+    "properties": {
+     "row": {
+      "type": "integer",
+      "title": "Row"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "invoice_date": {
+      "type": "string",
+      "title": "Invoice Date"
+     },
+     "due_date": {
+      "type": "string",
+      "title": "Due Date"
+     },
+     "total_amount": {
+      "type": "string",
+      "title": "Total Amount"
+     },
+     "outstanding_amount": {
+      "type": "string",
+      "title": "Outstanding Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "row",
+     "customer_name",
+     "invoice_number",
+     "invoice_date",
+     "due_date",
+     "total_amount",
+     "outstanding_amount"
+    ],
+    "title": "PreviewRow"
+   },
+   "ProfileIn": {
+    "properties": {
+     "full_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Full Name"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 32
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     }
+    },
+    "type": "object",
+    "required": [
+     "full_name"
+    ],
+    "title": "ProfileIn"
+   },
+   "PromiseIn": {
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "promised_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Promised Date"
+     },
+     "employee_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Employee Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "invoice_id",
+     "amount",
+     "promised_date"
+    ],
+    "title": "PromiseIn"
+   },
+   "PromiseOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "customer_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "type": "string",
+      "title": "Customer Name"
+     },
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "promised_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Promised Date"
+     },
+     "employee_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Employee Id"
+     },
+     "employee_name": {
+      "type": "string",
+      "title": "Employee Name"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "received_since_promise": {
+      "type": "string",
+      "title": "Received Since Promise"
+     },
+     "is_past_due": {
+      "type": "boolean",
+      "title": "Is Past Due"
+     },
+     "needs_review": {
+      "type": "boolean",
+      "title": "Needs Review"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_id",
+     "customer_name",
+     "invoice_id",
+     "invoice_number",
+     "amount",
+     "promised_date",
+     "employee_id",
+     "employee_name",
+     "status",
+     "note",
+     "received_since_promise",
+     "is_past_due",
+     "needs_review",
+     "created_at"
+    ],
+    "title": "PromiseOut"
+   },
+   "PromiseValues": {
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "promised_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Promised Date"
+     }
+    },
+    "type": "object",
+    "required": [
+     "amount",
+     "promised_date"
+    ],
+    "title": "PromiseValues"
+   },
+   "PromiseWith": {
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Invoice Id"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount"
+     },
+     "promised_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Promised Date"
+     }
+    },
+    "type": "object",
+    "required": [
+     "invoice_id",
+     "amount",
+     "promised_date"
+    ],
+    "title": "PromiseWith"
+   },
+   "ReasonIn": {
+    "properties": {
+     "reason": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reason"
+    ],
+    "title": "ReasonIn"
+   },
+   "RegisterIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 10,
+      "title": "Password"
+     },
+     "full_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Full Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "password",
+     "full_name"
+    ],
+    "title": "RegisterIn"
+   },
+   "ReverseIn": {
+    "properties": {
+     "reason": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reason"
+    ],
+    "title": "ReverseIn"
+   },
+   "RoleOut": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "permissions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Permissions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "permissions"
+    ],
+    "title": "RoleOut"
+   },
+   "RowError": {
+    "properties": {
+     "row": {
+      "type": "integer",
+      "title": "Row"
+     },
+     "field": {
+      "type": "string",
+      "title": "Field"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "row",
+     "field",
+     "message"
+    ],
+    "title": "RowError"
+   },
+   "SessionOut": {
+    "properties": {
+     "access_token": {
+      "type": "string",
+      "title": "Access Token"
+     },
+     "user": {
+      "$ref": "#/components/schemas/UserOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "access_token",
+     "user"
+    ],
+    "title": "SessionOut"
+   },
+   "StatusOut": {
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "enabled"
+    ],
+    "title": "StatusOut"
+   },
+   "TokenPasswordIn": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 10,
+      "title": "Token"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 10,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "password"
+    ],
+    "title": "TokenPasswordIn"
+   },
+   "UserOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "phone"
+    ],
+    "title": "UserOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "app__core__api__Data_SummaryOut___1": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/app__modules__reports__router__SummaryOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[SummaryOut]"
+   },
+   "app__core__api__Data_SummaryOut___2": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/app__modules__ai__schemas__SummaryOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "data"
+    ],
+    "title": "Data[SummaryOut]"
+   },
+   "app__modules__ai__schemas__SummaryOut": {
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "suggested_next_step": {
+      "type": "string",
+      "title": "Suggested Next Step"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "ai",
+       "rules"
+      ],
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "summary",
+     "suggested_next_step",
+     "source"
+    ],
+    "title": "SummaryOut"
+   },
+   "app__modules__disputes__router__StatusIn": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "under_investigation",
+       "waiting_for_customer",
+       "waiting_for_internal",
+       "resolved",
+       "rejected"
+      ],
+      "title": "Status"
+     },
+     "resolution_notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolution Notes"
+     },
+     "credit_note_amount": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credit Note Amount"
+     },
+     "credit_note_reference": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 64
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credit Note Reference"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "StatusIn"
+   },
+   "app__modules__promises__router__StatusIn": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "fulfilled",
+       "partially_fulfilled",
+       "missed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "StatusIn"
+   },
+   "app__modules__reports__router__SummaryOut": {
+    "properties": {
+     "outstanding": {
+      "type": "string",
+      "title": "Outstanding"
+     },
+     "overdue": {
+      "type": "string",
+      "title": "Overdue"
+     },
+     "disputed": {
+      "type": "string",
+      "title": "Disputed"
+     },
+     "promised": {
+      "type": "string",
+      "title": "Promised"
+     },
+     "collected": {
+      "type": "string",
+      "title": "Collected"
+     },
+     "overdue_invoices": {
+      "type": "integer",
+      "title": "Overdue Invoices"
+     },
+     "customers_with_missed_promises": {
+      "type": "integer",
+      "title": "Customers With Missed Promises"
+     },
+     "overdue_followups": {
+      "type": "integer",
+      "title": "Overdue Followups"
+     },
+     "period_from": {
+      "type": "string",
+      "format": "date",
+      "title": "Period From"
+     },
+     "period_to": {
+      "type": "string",
+      "format": "date",
+      "title": "Period To"
+     }
+    },
+    "type": "object",
+    "required": [
+     "outstanding",
+     "overdue",
+     "disputed",
+     "promised",
+     "collected",
+     "overdue_invoices",
+     "customers_with_missed_promises",
+     "overdue_followups",
+     "period_from",
+     "period_to"
+    ],
+    "title": "SummaryOut"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}
